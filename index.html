@@ -1,176 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Modèle de site restaurant – Pedrell</title>
-<meta name="description" content="Modèle de site pour restaurant avec menu et réservation WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<meta name="description" content="Maison Naya — cuisine généreuse, produits frais et belles expériences à table. Découvrez notre carte et réservez sur WhatsApp.">
+<title>Maison Naya — La cuisine qui rassemble</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fbf6ec;--fg:#0f2236;--card:#fff;--mute:#5d6b79;--gold:#b8832a;--line:#0f223622;--navy:#0b1a2b;--soft:#f3e9d4}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2b;--fg:#f3ead9;--card:#12283f;--mute:#9db0c4;--gold:#e0b25a;--line:#f3ead922;--soft:#12283f}}
-:root[data-theme="dark"]{--bg:#0b1a2b;--fg:#f3ead9;--card:#12283f;--mute:#9db0c4;--gold:#e0b25a;--line:#f3ead922;--soft:#12283f}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font-family:Jost,system-ui,sans-serif;line-height:1.6;font-size:17px;padding-bottom:88px}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.05}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.w{max-width:960px;margin:0 auto;padding:0 20px}
-.demo{background:#e0b25a;color:#1b1203;text-align:center;font-size:.85rem;font-weight:600;padding:8px 14px}
-.hero{background:var(--navy);color:#f3ead9;position:relative;overflow:hidden;padding:30px 0 0;text-align:center}
-.hero .w{position:relative;z-index:2}
-.brand{letter-spacing:.35em;font-size:.8rem;color:#e0b25a;text-transform:uppercase}
-.hero h1{font-size:clamp(2.8rem,12.5vw,8rem);font-weight:700;letter-spacing:.04em;margin:34px 0 8px}
-.hero p.t{font-size:1.15rem;color:#c9d6e3;max-width:32ch;margin:0 auto 26px}
-.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
-.tags span{border:1px solid #e0b25a77;color:#e0b25a;padding:6px 14px;border-radius:999px;font-size:.88rem}
-.btn{display:inline-block;background:#e0b25a;color:#1b1203;font-weight:600;padding:15px 30px;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
-.btn:hover{background:#efc775}
-.moon{position:absolute;right:-40px;top:40px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3cf,#e0b25a 60%,#b8832a);opacity:.9;z-index:1}
-.sea{display:block;width:100%;height:90px;margin-top:34px;position:relative;z-index:2}
-section{padding:60px 0}
-h2{font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:8px}
-.sub{color:var(--mute);margin-bottom:30px;max-width:50ch}
-.amb{display:grid;gap:16px}
-@media(min-width:760px){.amb{grid-template-columns:repeat(3,1fr)}}
-.amb div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.amb .e{font-size:2rem}
-.amb b{display:block;margin:8px 0 4px;font-family:'Cormorant Garamond',serif;font-size:1.4rem}
-.amb span{color:var(--mute);font-size:.95rem}
-.menu{display:grid;gap:16px}
-@media(min-width:760px){.menu{grid-template-columns:1fr 1fr}}
-.dish{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.pic{height:150px;display:flex;align-items:center;justify-content:center;font-size:4.6rem;position:relative}
-.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:linear-gradient(transparent,var(--card))}
-.c1{background:linear-gradient(135deg,#8a3b1c,#e08a3c)}
-.c2{background:linear-gradient(135deg,#6b2a2a,#d9533a)}
-.c3{background:linear-gradient(135deg,#7a1f4a,#e0607f)}
-.c4{background:linear-gradient(135deg,#0f5560,#35b5a6)}
-.c5{background:linear-gradient(135deg,#4a3a8a,#9a7de0)}
-.c6{background:linear-gradient(135deg,#1c5a3a,#7cc46a)}
-.dish .in{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.dish h3{font-size:1.6rem}
-.dish p{color:var(--mute);font-size:.95rem;flex:1}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.pr{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.4rem;color:var(--gold)}
-.mini{font-size:.9rem;font-weight:600;color:var(--fg);border:1.5px solid var(--gold);padding:8px 14px;border-radius:999px;text-decoration:none}
-.mini:hover{background:var(--gold);color:#1b1203}
-.note{margin-top:18px;color:var(--mute);font-size:.88rem}
-.res{background:var(--soft)}
-.grid{display:grid;gap:30px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
-form{display:grid;gap:14px}
-label{font-weight:600;font-size:.95rem}
-input,select{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;margin-top:6px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.info p{margin-bottom:14px}
-.info b{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
-footer{padding:26px 0;color:var(--mute);font-size:.88rem;text-align:center}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--navy);color:#f3ead9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px #0005}
-.bar small{color:#c9d6e3;display:block;line-height:1.2}
-@media(prefers-reduced-motion:no-preference){.hero h1{animation:up .9s ease both}.moon{animation:fl 7s ease-in-out infinite alternate}@keyframes up{from{opacity:0;transform:translateY(26px)}}@keyframes fl{to{transform:translateY(14px)}}}
+:root{--ink:#17251f;--cream:#f7f4ec;--paper:#fffdf8;--green:#344b3c;--lime:#d8e2bd;--orange:#c66c42;--muted:#777c70;--line:#e6e1d5;--shadow:0 22px 60px #17251f12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit}img{display:block;max-width:100%}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.announcement{background:var(--ink);color:#f7f4ec;text-align:center;padding:8px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.announcement b{color:var(--lime)}header{position:sticky;top:0;z-index:20;background:#f7f4ecee;backdrop-filter:blur(14px);border-bottom:1px solid #e6e1d5aa}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{text-decoration:none;font-family:"Playfair Display",serif;font-size:25px;font-weight:700;letter-spacing:-.04em}.logo span{color:var(--orange)}.links{display:flex;gap:30px;align-items:center}.links a{text-decoration:none;font-size:13px;font-weight:600;color:#51584e}.links a:hover{color:var(--orange)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:0;border-radius:4px;background:var(--orange);color:white;padding:14px 20px;font:600 13px "DM Sans";cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{background:#a95330;transform:translateY(-2px)}.menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+.hero{padding:54px 0 78px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:32px;height:1px;background:currentColor}.hero h1{font:600 clamp(48px,6.5vw,82px)/1.04 "Playfair Display",serif;letter-spacing:-.055em;margin:22px 0}.hero h1 em{color:var(--orange);font-weight:500}.hero-copy{max-width:450px;color:#666d62;font-size:16px}.hero-actions{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}.text-link{font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--ink);padding:10px 0}.hero-note{display:flex;gap:20px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);max-width:430px}.hero-note strong{display:block;font:600 22px "Playfair Display"}.hero-note span{font-size:11px;color:var(--muted)}.hero-photo{position:relative;min-height:560px}.hero-photo img{width:100%;height:560px;object-fit:cover;border-radius:48% 48% 4px 4px}.photo-stamp{position:absolute;left:-32px;bottom:42px;width:128px;height:128px;border-radius:50%;background:var(--lime);display:grid;place-items:center;text-align:center;font:600 15px/1.2 "Playfair Display";transform:rotate(-10deg);box-shadow:var(--shadow)}.photo-stamp small{display:block;font:700 9px "DM Sans";letter-spacing:.14em;text-transform:uppercase}
+.section{padding:92px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:36px}.kicker{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.section h2{font:600 clamp(36px,4vw,52px)/1.12 "Playfair Display";letter-spacing:-.04em;margin:12px 0}.section-head p{max-width:390px;color:var(--muted);font-size:14px;margin:0 0 5px}.story{background:var(--paper)}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.story-img{height:470px;overflow:hidden}.story-img img{width:100%;height:100%;object-fit:cover}.story-copy p{color:var(--muted);max-width:480px}.signature{font:italic 23px "Playfair Display";color:var(--orange);margin-top:28px}
+.menu-section{background:var(--cream)}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.dish{background:var(--paper);box-shadow:var(--shadow);overflow:hidden}.dish-img{height:215px;overflow:hidden}.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.dish:hover .dish-img img{transform:scale(1.05)}.dish-body{padding:20px}.dish-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.dish h3{font:600 20px "Playfair Display";margin:0}.price{color:var(--orange);font-weight:700;font-size:13px;white-space:nowrap}.dish p{font-size:12px;color:var(--muted);margin:9px 0 15px}.dish a{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:4px}
+.features{background:var(--green);color:#fff}.features .kicker{color:var(--lime)}.features .section-head p{color:#d2d9cf}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}.feature{border-top:1px solid #ffffff40;padding-top:22px}.feature .num{color:var(--lime);font:italic 28px "Playfair Display"}.feature h3{font:500 22px "Playfair Display";margin:13px 0 8px}.feature p{color:#d2d9cf;font-size:13px;margin:0}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px;height:330px}.gallery img{width:100%;height:100%;object-fit:cover}
+.booking{background:#eee9dc}.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}.booking-copy p{color:var(--muted);font-size:14px}.contact-list{margin-top:30px;display:grid;gap:18px}.contact-list b{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}.contact-list span{font-size:14px}.booking-form{background:var(--paper);padding:32px;box-shadow:var(--shadow);display:grid;gap:16px}.booking-form label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.booking-form input,.booking-form select,.booking-form textarea{display:block;width:100%;margin-top:7px;border:1px solid var(--line);background:#fff;padding:13px;font:14px "DM Sans";color:var(--ink);border-radius:2px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.booking-form .btn{width:100%;margin-top:4px}.fine{font-size:10px!important;color:var(--muted);text-align:center;margin:0}
+footer{background:var(--ink);color:#f7f4ec;padding:52px 0 24px}.footer-top{display:flex;justify-content:space-between;gap:35px;align-items:start;padding-bottom:38px}.footer-brand{font:600 32px "Playfair Display"}.footer-brand span{color:var(--lime)}footer p{color:#c4cbbf;font-size:12px;max-width:330px}footer a{color:var(--lime);text-decoration:none;font-size:12px}.footer-bottom{border-top:1px solid #ffffff30;padding-top:18px;display:flex;justify-content:space-between;color:#aab3a7;font-size:10px}
+.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:30;width:54px;height:54px;border-radius:50%;background:#237a4b;color:white;display:grid;place-items:center;text-decoration:none;font-size:23px;box-shadow:0 8px 28px #0003}
+.demo-tag{position:fixed;left:12px;bottom:12px;z-index:29;background:#17251f;color:white;padding:7px 10px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;opacity:.85}
+@media(max-width:800px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--cream);padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}.hero{padding-top:32px}.hero-grid,.story-grid,.booking-grid{grid-template-columns:1fr;gap:34px}.hero-photo{min-height:390px}.hero-photo img{height:390px}.photo-stamp{left:-8px;width:100px;height:100px;font-size:12px}.hero-note{margin-top:30px}.section{padding:68px 0}.section-head{display:block}.section-head p{margin-top:14px}.menu-grid{grid-template-columns:repeat(2,1fr)}.dish-img{height:170px}.story-img{height:350px}.booking-grid{gap:25px}.gallery{height:230px;gap:8px}.footer-top{display:block}.footer-top>div+div{margin-top:20px}}
+@media(max-width:520px){.wrap{width:min(100% - 32px,1160px)}.announcement{font-size:9px}.hero h1{font-size:53px}.hero-photo,.hero-photo img{min-height:340px;height:340px}.hero-copy{font-size:14px}.hero-note{gap:12px}.hero-note strong{font-size:19px}.menu-grid{grid-template-columns:1fr}.dish-img{height:220px}.feature-grid{grid-template-columns:1fr;gap:25px}.gallery{grid-template-columns:1fr 1fr;height:210px}.gallery img:first-child{grid-row:span 2}.gallery img:last-child{display:none}.booking-form{padding:22px}.form-row{grid-template-columns:1fr}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}.demo-tag{font-size:8px}.whatsapp-float{width:48px;height:48px;right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="demo">Modèle de démonstration par Pedrell · votre nom, vos photos et votre menu viendront ici · WhatsApp 0197799172</div>
-
-<header class="hero">
- <div class="moon" aria-hidden="true"></div>
- <div class="w">
-  <div class="brand">Restaurant · Cotonou</div>
-  <h1>VOTRE NOM</h1>
-  <p class="t">Une table soignée, une ambiance chaleureuse, des plats faits avec passion.</p>
-  <div class="tags"><span>Cuisine soignée</span><span>Ambiance chaleureuse</span><span>Réservation WhatsApp</span></div>
-  <a class="btn" href="#reserver">Réserver une table</a>
- </div>
- <svg class="sea" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 50Q150 20 300 50T600 50T900 50T1200 50V90H0Z" fill="#12283f"/>
-  <path d="M0 66Q150 40 300 66T600 66T900 66T1200 66V90H0Z" fill="#fbf6ec" class="wv"/>
- </svg>
-</header>
-
+<div class="announcement">Une cuisine sincère · Des produits frais · <b>Le plaisir de se retrouver</b></div>
+<header><div class="wrap nav">
+<a class="logo" href="#">maison<span>.</span>naya</a>
+<nav class="links" id="navlinks"><a href="#histoire">Notre histoire</a><a href="#carte">La carte</a><a href="#experience">Nos engagements</a><a href="#reservation">Réservation</a></nav>
+<a class="nav-cta" href="#reservation">Réserver une table ↗</a>
+<button class="menu-toggle" id="toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</div></header>
 <main>
-<section>
- <div class="w">
-  <h2>L’expérience</h2>
-  <p class="sub">Plus qu’un repas : une soirée à vivre, du premier plat jusqu’au dessert.</p>
-  <div class="amb">
-   <div><span class="e">🎷</span><b>Ambiance soignée</b><span>Une musique douce, un décor agréable, pour passer un bon moment.</span></div>
-   <div><span class="e">🌊</span><b>Un cadre unique</b><span>Votre lieu, votre style : photos et décor de votre restaurant.</span></div>
-   <div><span class="e">🥂</span><b>Cuisine soignée</b><span>Des plats généreux, préparés avec des produits choisis.</span></div>
-  </div>
- </div>
-</section>
-
-<section id="menu">
- <div class="w">
-  <h2>Nos plats signature</h2>
-  <p class="sub">Un aperçu de la carte. Touchez « Commander » pour écrire directement au restaurant.</p>
-  <div class="menu" id="menu-l"></div>
-  <p class="note">Plats et prix donnés à titre d’exemple. Ils seront remplacés par votre vraie carte avec vos photos.</p>
- </div>
-</section>
-
-<section id="reserver" class="res">
- <div class="w grid">
-  <div>
-   <h2>Réserver une table</h2>
-   <p class="sub">Remplissez ces quelques lignes : votre message est prêt sur WhatsApp, il ne reste qu’à l’envoyer.</p>
-   <div class="info">
-    <p><b>Ouverture</b>Tous les soirs à partir de 18h00</p>
-    <p><b>Réservation</b>À l’avance, uniquement par WhatsApp</p>
-    <p><b>Lieu</b>Cotonou</p>
-   </div>
-  </div>
-  <form id="f">
-   <label>Votre nom<input id="nom" required autocomplete="name"></label>
-   <div class="two">
-    <label>Date<input id="date" type="date" required></label>
-    <label>Heure<select id="heure"><option>18h00</option><option>19h00</option><option selected>20h00</option><option>21h00</option><option>22h00</option></select></label>
-   </div>
-   <label>Nombre de personnes<select id="pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10 ou plus</option></select></label>
-   <button class="btn" type="submit">Envoyer sur WhatsApp</button>
-  </form>
- </div>
-</section>
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">Restaurant · Cotonou</div><h1>La cuisine<br>qui <em>rassemble.</em></h1>
+<p class="hero-copy">Des recettes généreuses, des ingrédients choisis avec soin et une seule envie : vous faire passer un très beau moment autour de la table.</p>
+<div class="hero-actions"><a class="btn" href="#carte">Découvrir la carte ↗</a><a class="text-link" href="#histoire">En savoir plus</a></div>
+<div class="hero-note"><div><strong>100%</strong><span>Fait avec passion</span></div><div><strong>Frais</strong><span>Produits sélectionnés</span></div><div><strong>Chaque jour</strong><span>Une belle expérience</span></div></div>
+</div>
+<div class="hero-photo"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="Table élégamment dressée dans un restaurant" fetchpriority="high"><div class="photo-stamp">Le goût<br>du partage<small>Depuis toujours</small></div></div>
+</div></section>
+<section class="section story" id="histoire"><div class="wrap story-grid">
+<div class="story-img"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85" alt="Restaurant chaleureux et convivial" loading="lazy"></div>
+<div class="story-copy"><div class="kicker">L'esprit de la maison</div><h2>Une belle table.<br>De bons moments.</h2><p>Chez Maison Naya, nous croyons que les meilleurs souvenirs commencent souvent autour d'un bon repas. Notre cuisine célèbre les saveurs, la générosité et le plaisir de recevoir.</p><p>Installez-vous, prenez le temps et laissez-vous guider par une carte pensée pour toutes les envies.</p><div class="signature">Bienvenue chez vous.</div></div>
+</div></section>
+<section class="section menu-section" id="carte"><div class="wrap">
+<div class="section-head"><div><div class="kicker">À découvrir</div><h2>Quelques favoris<br>de la maison.</h2></div><p>Une sélection de plats proposés à titre de démonstration. La carte, les ingrédients et les tarifs seront adaptés au restaurant qui adoptera ce site.</p></div>
+<div class="menu-grid">
+<article class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Assiette de viande grillée" loading="lazy"></div><div class="dish-body"><div class="dish-top"><h3>Le grill du chef</h3><span class="price">12 500 F</span></div><p>Viande grillée, accompagnement du jour et sauce maison.</p><a href="#reservation" data-dish="Le grill du chef">Commander ↗</a></div></article>
+<article class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza artisanale" loading="lazy"></div><div class="dish-body"><div class="dish-top"><h3>La généreuse</h3><span class="price">8 500 F</span></div><p>Une recette gourmande, des produits soigneusement choisis.</p><a href="#reservation" data-dish="La généreuse">Commander ↗</a></div></article>
+<article class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80" alt="Poisson cuisiné avec légumes" loading="lazy"></div><div class="dish-body"><div class="dish-top"><h3>Saveur marine</h3><span class="price">14 000 F</span></div><p>Poisson du jour, légumes frais et touche citronnée.</p><a href="#reservation" data-dish="Saveur marine">Commander ↗</a></div></article>
+<article class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Salade fraîche et colorée" loading="lazy"></div><div class="dish-body"><div class="dish-top"><h3>Fraîcheur du jardin</h3><span class="price">6 000 F</span></div><p>Un mélange frais, croquant et plein de couleurs.</p><a href="#reservation" data-dish="Fraîcheur du jardin">Commander ↗</a></div></article>
+<article class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="Dessert gourmand aux fruits" loading="lazy"></div><div class="dish-body"><div class="dish-top"><h3>Douceur maison</h3><span class="price">4 500 F</span></div><p>Une note sucrée pour terminer votre repas en beauté.</p><a href="#reservation" data-dish="Douceur maison">Commander ↗</a></div></article>
+<article class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1513558161293-cacab7b9b6b3?auto=format&fit=crop&w=700&q=80" alt="Boisson fraîche aux fruits" loading="lazy"></div><div class="dish-body"><div class="dish-top"><h3>Jus du moment</h3><span class="price">2 500 F</span></div><p>Une boisson fruitée et rafraîchissante, préparée à la demande.</p><a href="#reservation" data-dish="Jus du moment">Commander ↗</a></div></article>
+</div>
+</div></section>
+<section class="section features" id="experience"><div class="wrap">
+<div class="section-head"><div><div class="kicker">La différence Naya</div><h2>Le plaisir est<br>dans les détails.</h2></div><p>Une attention particulière à chaque étape, de la sélection des produits à votre accueil.</p></div>
+<div class="feature-grid"><div class="feature"><div class="num">01</div><h3>Des produits choisis</h3><p>La qualité commence par de bons ingrédients et le respect des saisons.</p></div><div class="feature"><div class="num">02</div><h3>Une cuisine généreuse</h3><p>Des assiettes gourmandes, préparées avec soin et servies avec le sourire.</p></div><div class="feature"><div class="num">03</div><h3>Un accueil chaleureux</h3><p>En famille, entre amis ou pour un déjeuner professionnel, vous êtes les bienvenus.</p></div></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">Un aperçu de l'ambiance</div><h2>À table, tout simplement.</h2></div></div>
+<div class="gallery"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Ambiance de restaurant" loading="lazy"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Salle de restaurant" loading="lazy"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Espace convivial" loading="lazy"></div>
+</div></section>
+<section class="section booking" id="reservation"><div class="wrap booking-grid">
+<div class="booking-copy"><div class="kicker">On vous garde une place</div><h2>Votre prochaine<br>belle pause.</h2><p>Envoyez votre demande en quelques secondes. Notre équipe vous répondra pour confirmer votre réservation.</p>
+<div class="contact-list"><div><b>Adresse</b><span>Cotonou, Bénin · adresse à personnaliser</span></div><div><b>Horaires</b><span>Exemple : mardi – dimanche, 11h à 23h</span></div><div><b>Contact</b><span>Réservation et commande via WhatsApp</span></div></div>
+</div>
+<form class="booking-form" id="booking-form">
+<label>Votre nom<input id="guest" name="guest" placeholder="Ex. : Amadou" required autocomplete="name"></label>
+<div class="form-row"><label>Date souhaitée<input id="day" name="day" type="date" required></label><label>Heure<select id="hour" name="hour"><option>12:00</option><option>13:00</option><option>19:00</option><option selected>20:00</option><option>21:00</option></select></label></div>
+<div class="form-row"><label>Nombre de personnes<select id="people" name="people"><option>1 personne</option><option selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option><option>7 personnes ou plus</option></select></label><label>Votre demande<input id="request" name="request" placeholder="Optionnel"></label></div>
+<button class="btn" type="submit">Envoyer ma demande sur WhatsApp ↗</button>
+<p class="fine">La réservation sera confirmée par le restaurant après réception de votre message.</p>
+</form>
+</div></section>
 </main>
-
-<footer><div class="w">© <span id="an"></span> Votre restaurant. Site réalisé par Pedrell · WhatsApp 0197799172</div></footer>
-
-<div class="bar"><div><b>Une table ?</b><small>Réservation sur WhatsApp</small></div><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Réserver</a></div>
-
+<footer><div class="wrap"><div class="footer-top"><div><div class="footer-brand">maison<span>.</span>naya</div><p>Une cuisine généreuse, un accueil sincère et des moments à partager. À très bientôt autour de la table.</p></div><div><p><b>Explorer</b></p><p><a href="#histoire">Notre histoire</a> · <a href="#carte">La carte</a> · <a href="#reservation">Réserver</a></p><p><a href="#reservation">Cotonou, Bénin</a></p></div></div><div class="footer-bottom"><span>© <span id="year"></span> Maison Naya. Concept de démonstration.</span><span>Site vitrine conçu par Pedrell · <a href="https://wa.me/2290197799172?text=Bonjour%2C%20je%20souhaite%20un%20site%20vitrine%20professionnel.">Créer mon site</a></span></div></div></footer>
+<a class="whatsapp-float" href="https://wa.me/2290197799172?text=Bonjour%2C%20je%20souhaite%20d%C3%A9couvrir%20votre%20site%20vitrine." aria-label="Contacter Pedrell sur WhatsApp" target="_blank" rel="noopener">✆</a>
+<div class="demo-tag">Démo commerciale · contenu fictif</div>
 <script>
-// ===== À PERSONNALISER =====
-var NUMERO = "2290197799172";   // pour la démo : numéro de Pedrell ; en version finale : numéro du restaurant
-var NOM = "Pedrell";
-var PLATS = [
- {e:"🥩",c:"c1",n:"Le grand plateau grillé",d:"Brochettes de bœuf, poulet grillé, frites, riz et salade fraîche, à partager.",p:28000},
- {e:"🍗",c:"c2",n:"Poulet braisé du chef",d:"Mariné toute la nuit, braisé au feu, servi avec alloco et piment doux.",p:12000},
- {e:"🍔",c:"c3",n:"Burger gourmet",d:"Bœuf, cheddar fondu, salade croquante, frites maison.",p:8500},
- {e:"🐟",c:"c4",n:"Poisson grillé du jour",d:"Pêche du jour, sauce citronnée, légumes sautés.",p:15000},
- {e:"🍰",c:"c5",n:"Dessert aux fruits rouges",d:"Crème onctueuse et coulis de fruits rouges, servi frais.",p:6000},
- {e:"🍹",c:"c6",n:"Cocktail signature",d:"Fruits frais de saison, menthe, un soupçon de gingembre.",p:5000}
-];
-// ===========================
-function fr(x){return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")+" F"}
-function wa(t){return "https://wa.me/"+NUMERO+"?text="+encodeURIComponent(t)}
-document.getElementById('an').textContent=new Date().getFullYear();
-document.getElementById('wa').href=wa("Bonjour "+NOM+", je voudrais réserver une table.");
-var L=document.getElementById('menu-l');
-PLATS.forEach(function(p){
-  var d=document.createElement('article');d.className='dish';
-  d.innerHTML='<div class="pic '+p.c+'" aria-hidden="true">'+p.e+'</div><div class="in"><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="row"><span class="pr">'+fr(p.p)+'</span><a class="mini" target="_blank" rel="noopener" href="'+wa("Bonjour "+NOM+", je voudrais commander : "+p.n+" ("+fr(p.p)+").")+'">Commander</a></div></div>';
-  L.appendChild(d);
-});
-var dt=document.getElementById('date');
-try{dt.min=new Date().toISOString().slice(0,10)}catch(e){}
-document.getElementById('f').addEventListener('submit',function(e){
-  e.preventDefault();
-  var m="Bonjour "+NOM+", je suis "+document.getElementById('nom').value+". Je voudrais réserver une table pour "+document.getElementById('pers').value+" personne(s) le "+dt.value+" à "+document.getElementById('heure').value+". Merci de me confirmer la disponibilité.";
-  var w=window.open(wa(m),"_blank");
-  if(!w){location.href=wa(m)}
-});
+const WHATSAPP_NUMBER="2290197799172"; // Numéro de contact de démonstration à remplacer par celui du restaurant lors de la livraison.
+const $=s=>document.querySelector(s);
+$("#year").textContent=new Date().getFullYear();
+const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$("#day").min=localDate;
+$("#toggle").addEventListener("click",()=>{const nav=$("#navlinks");const open=nav.classList.toggle("open");$("#toggle").setAttribute("aria-expanded",String(open));$("#toggle").textContent=open?"×":"☰"});
+document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>{$("#navlinks").classList.remove("open");$("#toggle").setAttribute("aria-expanded","false");$("#toggle").textContent="☰"}));
+document.querySelectorAll("[data-dish]").forEach(a=>a.addEventListener("click",()=>{$("#request").value="Je souhaite commander : "+a.dataset.dish}));
+$("#booking-form").addEventListener("submit",e=>{e.preventDefault();const name=$("#guest").value.trim(),date=$("#day").value,time=$("#hour").value,people=$("#people").value,request=$("#request").value.trim();const msg="Bonjour Maison Naya, je m'appelle "+name+". Je souhaite réserver pour "+people+" le "+date+" à "+time+"."+ (request?" Demande : "+request:"")+" Merci de me confirmer la disponibilité.";window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener")});
 </script>
-</body>
-</html>
+</body></html>
